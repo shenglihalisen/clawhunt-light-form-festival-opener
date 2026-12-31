@@ -182,7 +182,7 @@
   {
    "name": "pause freezes the timeline",
    "ok": true,
-   "detail": "(600.0999999999999, 600.0999999999999)"
+   "detail": "(583.4000000000001, 583.4000000000001)"
   },
   {
    "name": "reset returns to t=0 paused",
@@ -237,7 +237,7 @@
   {
    "name": "export frame produces a PNG data URL (> 20k chars)",
    "ok": true,
-   "detail": "{'t': 5416.8, 'len': 198182, 'head': 'data:image/png;base64,iVBORw0K'}"
+   "detail": "{'t': 5450.2, 'len': 160334, 'head': 'data:image/png;base64,iVBORw0K'}"
   },
   {
    "name": "export status message shown",
