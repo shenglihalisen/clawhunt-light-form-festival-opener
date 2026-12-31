@@ -37,11 +37,17 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | 79/79 |
+| `python tools/verify.py` | 81/81 |
 | 5 张分镜帧 vs `?clean=1&t=` 实拍 | 全部 1.0000 |
 | `sceneIndexAt` Python 复算 | 9 个边界时刻一致；缓动差 < 1e-9 |
 | `?clean=1&t=2700` 两次加载 | 截图 SHA 一致（04c20ca4bc2a03bbbc2a03bb…） |
 | 390 / 768 / 1440 视口 | 无横向滚动 |
+
+## 几个取舍
+
+- 四拍区间写在 `tokens.json`，`drawFrame(t)` 只依赖 `t`；五张分镜帧分别取「框线 / 主标题 / 色带横扫 / 日期地点 / 落版」，方便逐拍核对。
+- 建筑立面剪影、光影扫描条与落版光晕都放在确定性美术层 `polish(idx,t)`，不改变章节时间轴与缓动，所有画面可逐像素复现。
+- 活动名、日期与场馆（上海 · 西岸艺术中心）均为虚构示例，不对应真实日程。
 
 ## 说明
 
@@ -64,4 +70,4 @@ MIT。活动名、文案、节拍、代码、分镜帧均为原创；活动为�
 
 ---
 
-**English.** An 8-second, four-beat title opener for the fictional City Design Week 2026, drawn on a 1280×720 Canvas 2D by a pure `drawFrame(t)`: corner brackets, a staggered five-character Chinese title, a diagonal-striped accent band sweeping across with dates, and an end lockup. Five storyboard frames are checked pixel-wise by `python tools/verify.py` (79/79). MIT.
+**English.** An 8-second, four-beat title opener for the fictional City Design Week 2026, drawn on a 1280×720 Canvas 2D by a pure `drawFrame(t)`: corner brackets, a staggered five-character Chinese title, a diagonal-striped accent band sweeping across with dates, and an end lockup. Five storyboard frames are checked pixel-wise by `python tools/verify.py` (81/81). MIT.

@@ -198,6 +198,17 @@
         ctx.fillStyle = i === 0 ? COL.accent : rgba(COL.muted, 0.35);
         ctx.arc(610 + i * 20, 640, 3, 0, Math.PI * 2); ctx.fill();
       }
+      // architectural facade silhouette (thin vertical fins)
+      ctx.save(); ctx.globalAlpha = ga * 0.22; ctx.strokeStyle = COL.muted; ctx.lineWidth = 1;
+      var towers = [[120, 520, 90], [230, 460, 120], [380, 540, 80], [880, 480, 110], [1020, 530, 90], [1130, 500, 100]];
+      for (var ti = 0; ti < towers.length; ti++) {
+        var tw = towers[ti];
+        ctx.strokeRect(tw[0], tw[1], tw[2], 680 - tw[1]);
+        for (var fx = tw[0] + 12; fx < tw[0] + tw[2] - 6; fx += 14) {
+          ctx.beginPath(); ctx.moveTo(fx, tw[1] + 8); ctx.lineTo(fx, 680); ctx.stroke();
+        }
+      }
+      ctx.restore();
     } else if (idx === 1) {
       var a2 = easeOutCubic(seg(t, 1650, 2300));
       if (a2 > 0) {
@@ -210,6 +221,14 @@
         ctx.fillStyle = COL.accent; ctx.fillRect(286, 442, 8, 8);
         ctx.restore();
       }
+      // light scan bar + fine grid
+      var scan = easeOutCubic(seg(t, 1700, 3400));
+      ctx.save(); ctx.globalAlpha = 0.28 * scan; ctx.strokeStyle = COL.muted; ctx.lineWidth = 0.8;
+      for (var gx = 80; gx < W; gx += 80) { ctx.beginPath(); ctx.moveTo(gx, 120); ctx.lineTo(gx, 600); ctx.stroke(); }
+      ctx.globalAlpha = 0.65 * scan; ctx.strokeStyle = COL.accent; ctx.lineWidth = 2;
+      var sy = 180 + 340 * scan;
+      ctx.beginPath(); ctx.moveTo(180, sy); ctx.lineTo(1100, sy); ctx.stroke();
+      ctx.restore();
     } else if (idx === 2) {
       var a3 = easeOutCubic(seg(t, 4300, 5100));
       if (a3 > 0) {
@@ -218,20 +237,34 @@
         ctx.beginPath(); ctx.moveTo(132, 232); ctx.lineTo(212, 232); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(1068, 232); ctx.lineTo(1148, 232); ctx.stroke();
         for (var k = 0; k < 24; k++) {
-          ctx.fillStyle = k % 6 === 0 ? COL.accent : "rgba(125,138,156,0.5)";
+          ctx.fillStyle = k % 6 === 0 ? COL.accent : "rgba(143,160,166,0.5)";
           ctx.beginPath(); ctx.arc(212 + k * 36, 560, k % 6 === 0 ? 3 : 2, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
       }
     } else if (idx === 3) {
+      // architectural outline accent beside the sweeping band
+      ctx.save(); ctx.globalAlpha = easeOutCubic(seg(t, 3800, 4800)) * 0.5;
+      ctx.strokeStyle = COL.accent; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(176, 540); ctx.lineTo(176, 180); ctx.lineTo(256, 140); ctx.lineTo(256, 540); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(1024, 540); ctx.lineTo(1024, 140); ctx.lineTo(1104, 180); ctx.lineTo(1104, 540); ctx.stroke();
+      ctx.restore();
       var a4 = easeOutCubic(seg(t, 5650, 6300));
       if (a4 > 0) {
         ctx.save(); ctx.globalAlpha = a4 * 0.55;
         for (var yy = 0; yy < 6; yy++) for (var xx = 0; xx < 16; xx++) {
-          ctx.fillStyle = "rgba(125,138,156,0.35)";
+          ctx.fillStyle = "rgba(143,160,166,0.35)";
           ctx.beginPath(); ctx.arc(226 + xx * 52, 120 + yy * 22, 1.6, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
+      }
+      // soft central glow behind the lockup
+      var lg = easeOutCubic(seg(t, 5800, 6600));
+      if (lg > 0) {
+        ctx.save(); ctx.globalAlpha = lg * 0.14;
+        var rg = ctx.createRadialGradient(640, 400, 20, 640, 400, 420);
+        rg.addColorStop(0, COL.accent); rg.addColorStop(1, rgba(COL.accent, 0));
+        ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H); ctx.restore();
       }
     }
   }

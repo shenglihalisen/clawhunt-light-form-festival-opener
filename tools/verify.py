@@ -413,6 +413,13 @@ def main():
         check("edge: ?t beyond duration clamps to 8000", abs(b.ev("window.__app.state().t") - 8000) < 1e-6, b.ev("window.__app.state().t"))
 
 
+        b.go(base + "?t=abc")
+        check("round-2 edge: non-numeric ?t falls back to 0", abs(b.ev("window.__app.state().t")) < 1e-9)
+        b.go(base + "?t=2700")
+        b.ev("document.getElementById('btn-export').click()")
+        time.sleep(0.15)
+        check("round-2 export: lastExport.t matches frozen state", abs((b.ev("window.__app.lastExport") or {}).get("t", -1) - 2700) < 1e-6)
+
         # ---- round-3 additions: markup hygiene, tab order, numeric stability ----
         html_txt = open(os.path.join(ROOT, "solution", "index.html"), encoding="utf-8").read()
         check("markup: <html lang> and viewport meta present", ("lang=\"zh-CN\"" in html_txt) and ("name=\"viewport\"" in html_txt))
