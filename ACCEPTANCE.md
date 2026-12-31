@@ -1,6 +1,6 @@
 # 验收自查 / Acceptance checklist · 光影建筑节 2027 · 8 秒开场片头
 
-场景：代码生成视频 · 开场片头 · 中等 · 题包目录：本仓库根 · 参考成品入口：`solution/index.html`
+场景：代码生成视频 · 开场片头 · 专家（#03498） · 题包目录：本仓库根 · 参考成品入口：`solution/index.html`
 
 ## 五条验收标准逐条对照
 
@@ -19,7 +19,7 @@ python tools/verify.py    # 末行 ALL CHECKS PASSED (81/81)
 # 末行必须是 ALL CHECKS PASSED (81/81)
 ```
 
-当前实测：**79/79** 条断言全部通过（详见 `verification-evidence.json`）。
+当前实测：**83/83** 条断言全部通过（详见 `verification-evidence.json`）。
 
 ## 内容深度（可核对的事实）
 

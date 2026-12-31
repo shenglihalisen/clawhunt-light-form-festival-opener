@@ -1,7 +1,7 @@
 {
  "task": "light-form-festival-opener",
- "checks_total": 81,
- "passed": 81,
+ "checks_total": 83,
+ "passed": 83,
  "all_passed": true,
  "checks": [
   {
@@ -172,7 +172,7 @@
   {
    "name": "play advances the timeline",
    "ok": true,
-   "detail": "583.3000000000002"
+   "detail": "583.4000000000001"
   },
   {
    "name": "play button label switches to pause",
@@ -182,7 +182,7 @@
   {
    "name": "pause freezes the timeline",
    "ok": true,
-   "detail": "(583.3000000000002, 583.3000000000002)"
+   "detail": "(600.0999999999999, 600.0999999999999)"
   },
   {
    "name": "reset returns to t=0 paused",
@@ -408,6 +408,16 @@
    "name": "stability: sceneIndex monotonic and drawAt over 81 frames",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "docs: prompts and tokens carry the 2027 festival copy (no legacy theme)",
+   "ok": true,
+   "detail": "([], 'LIGHT & FORM · 2027')"
+  },
+  {
+   "name": "tokens: four chapters tile 0..8000 ms and every storyboard sample falls inside a beat",
+   "ok": true,
+   "detail": "[]"
   }
  ],
  "reference_similarity": 1.0,

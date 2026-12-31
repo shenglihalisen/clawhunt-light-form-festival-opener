@@ -428,6 +428,22 @@ def main():
 
         check("stability: sceneIndex monotonic and drawAt over 81 frames", b.ev("(function(){var prev=-1;for(var t=0;t<=8000;t+=100){var i=window.__app.sceneIndexAt(t);if(i<prev)return false;prev=i;window.__app.drawAt(t);}return true;})()"))
 
+        # ---- round-3 additions: doc/film copy parity + storyboard windows ----
+        tk = json.load(open(os.path.join(ROOT, "inputs", "tokens.json"), encoding="utf-8"))
+        docs = {n: open(os.path.join(ROOT, n), encoding="utf-8").read()
+                for n in ("README.md", "task/brief.md", "inputs/design/spec.md")}
+        legacy = ("城市设计周", "城 市 设 计 周", "City Design Week", "2026")
+        leftovers = [n for n, t in docs.items() if any(w in t for w in legacy)]
+        typo_ok = "2027" in tk["typography"]["title_en"] and "2026" not in tk["typography"]["title_en"] \
+            and all("2027" in c["headline"] + c["sub"] for c in tk["chapters"] if c["id"] in ("s1", "s2"))
+        check("docs: prompts and tokens carry the 2027 festival copy (no legacy theme)",
+              not leftovers and typo_ok, (leftovers, tk["typography"]["title_en"]))
+        sb_ok = all(any(c["start"] <= s["t"] < c["end"] for c in tk["chapters"]) for s in tk["storyboard"])
+        chapters_ok = tk["chapters"][0]["start"] == 0 and tk["chapters"][-1]["end"] == tk["duration_ms"] and \
+            all(tk["chapters"][i]["end"] == tk["chapters"][i + 1]["start"] for i in range(len(tk["chapters"]) - 1))
+        check("tokens: four chapters tile 0..8000 ms and every storyboard sample falls inside a beat",
+              sb_ok and chapters_ok, [(s["id"], s["t"]) for s in tk["storyboard"] if not any(c["start"] <= s["t"] < c["end"] for c in tk["chapters"])])
+
     finally:
         b.close()
         srv.shutdown()
