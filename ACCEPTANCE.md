@@ -15,7 +15,8 @@
 ## 一键复验
 
 ```bash
-python tools/verify.py    # 末行 ALL CHECKS PASSED (79/79)必须是 ALL CHECKS PASSED (79/79)
+python tools/verify.py    # 末行 ALL CHECKS PASSED (81/81)
+# 末行必须是 ALL CHECKS PASSED (81/81)
 ```
 
 当前实测：**79/79** 条断言全部通过（详见 `verification-evidence.json`）。
